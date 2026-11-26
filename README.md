@@ -1,52 +1,26 @@
-# 🧠 ML Dashboard (React + FastAPI)
+# ML Dashboard
 
-This is a full-stack machine learning dashboard that allows you to upload a CSV, train a simple model, and display basic insights.
+A CSV classification prototype with a FastAPI backend.
 
----
+## Current workflow
 
-## 🚀 Features
+1. Accept a CSV upload.
+2. Read the dataset with pandas.
+3. Treat the final column as the classification target.
+4. One-hot encode categorical input features.
+5. Encode text target labels when applicable.
+6. Split data into 80% training and 20% testing.
+7. Train a scikit-learn RandomForestClassifier.
+8. Return dataset dimensions and held-out test accuracy.
 
-📂 Upload CSV datasets and preview them instantly
+## Limitations
 
-📊 View summary statistics and data distributions
+- The target is currently the final column.
+- The implementation uses a fixed classification algorithm.
+- Regression and automatic model selection are not implemented
+  in the inspected workflow.
+- Missing values, unsuitable targets, small datasets, and
+  high-cardinality inputs need explicit validation.
+- Runtime behavior and deployment status require verification.
 
-🧠 Run ML models (e.g., regression, classification) on uploaded data
-
-📈 Visualize model outputs like predictions, accuracy, and graphs
-
-🌐 Deployed frontend with Vite + React
-
-🛠️ FastAPI (or Flask/Express) powered backend API for processing
-
----
-
-## 📁 Project Structure
-
-```
-🚀 Tech Stack
-Frontend: React + Tailwind CSS + ShadCN UI + Vite
-
-Backend: Python (Flask / FastAPI) or Node.js (Express)
-
-ML Processing: scikit-learn, pandas, NumPy
-
-Deployment: Vercel (Frontend), Render / Railway (Backend)
-
-📁 How to Use
-Clone the repo
-
-Run npm install in ml-dashboard-frontend
-
-Start backend server (python main.py or node server.js)
-
-Visit the deployed frontend or run locally to upload your dataset
-
-Analyze and interact with real-time ML outputs
-
-🌐 Live Demo
-👉 https://ml-dashboard-frontend.vercel.app/
----
-
-## 📄 License
-
-MIT
+No universal accuracy or production-readiness claim is made.
